@@ -14,6 +14,8 @@
 - Updated browser requests and copyable examples to declare the public cross-origin request profile and current GraphQL contract version.
 - Refreshed the Craft fixture, project config, dependencies, and clean seed for the current Formie 4 beta schema.
 - Updated the local Verbb workspace override and deterministic development ports for the nested repository layout.
+- Updated the Craft starter to Craft 5.12.1 and the released Formie 4.0.8 in place of the retired `beta` branch.
+- Updated all frontend starters to the Formie 4.0.8 npm packages.
 
 ### Fixed
 
@@ -22,3 +24,4 @@
 - Fixed Vue component examples reporting invalid required error-summary props.
 - Fixed hosted Next.js navigation and direct frontend route deployment support.
 - Fixed local hosted frontend routes returning 404 when opened directly.
+- Fixed the seed database leaving a Formie migration pending after every import.

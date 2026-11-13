@@ -1,4 +1,4 @@
-dateModified: 1791936348
+dateModified: 1794571257
 email:
   fromEmail: formie@verbb.io
   fromName: 'Formie Starters'
@@ -21,11 +21,14 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: RQQH7631BOOKHSEA4T2UA2UH
-    schemaVersion: 4.0.81
+    schemaVersion: 4.0.104
     settings:
       ajaxTimeout: 10
       alertEmails: null
       alertEmailsUserGroup: null
+      allowHiddenFieldTemplates: true
+      allowHtmlFieldTemplateIncludes: true
+      allowHtmlFieldTwig: true
       allowLegacySignatureImageUrls: true
       allowMultiSelectDropdowns: true
       allowPhoneCountrySelector: true
@@ -125,6 +128,7 @@ plugins:
       reportInteractiveExportExpiryHours: 72
       reportScheduledExportExpiryHours: 48
       reportTablePageSize: 100
+      requireHtmlPurification: false
       saveResumeTokenTtlDays: 14
       sendEmailAlerts: false
       sendIntegrationAlerts: false
@@ -146,7 +150,7 @@ system:
   edition: solo
   live: true
   name: 'Formie Starters'
-  schemaVersion: 5.11.0.2
+  schemaVersion: 5.12.0.2
   timeZone: America/Los_Angeles
 users:
   allowPublicRegistration: false

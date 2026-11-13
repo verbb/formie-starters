@@ -8,7 +8,7 @@
     "putyourlightson/craft-sprig": "dev-develop",
     "verbb/auth": "^2.0.48",
     "verbb/base": "^3.0.20",
-    "verbb/formie": "dev-beta as 4.0.0-beta.1",
+    "verbb/formie": "^4.0.8",
     "verbb/tiptap": "^1.0.3",
     "vlucas/phpdotenv": "^5.4.0"
   },

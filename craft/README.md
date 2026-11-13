@@ -77,6 +77,22 @@ Keep the seed safe for public use:
 - do not commit production-only database dumps
 - do not commit ad-hoc `*pre-reset*.sql.gz` backups
 
+## Refreshing the Seed
+
+Refresh the seed whenever `composer.lock` changes Craft or a plugin. Every import should leave no pending migrations or project config changes.
+
+If the Verbb workspace plugin override is active, move it out of `.ddev` and run `ddev restart` first, so migrations run against the locked Formie package rather than the mounted checkout.
+
+```bash
+ddev composer install
+ddev import-db --file=seeds/formie-starters.sql.gz
+ddev craft up --interactive=0
+ddev craft project-config/write --interactive=0
+ddev export-db --gzip --file=seeds/formie-starters.sql.gz
+```
+
+Then run `npm run check:seed` from the repository root. It fails when the seed's Craft and plugin versions differ from `composer.lock`, or its schema versions differ from `config/project/project.yaml`. `npm run check` runs it too.
+
 ## Hosted Reset
 
 The hosted starter should use the same public seed, then immediately harden the admin password with a production-only value stored outside git.

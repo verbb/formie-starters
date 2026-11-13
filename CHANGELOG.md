@@ -7,6 +7,7 @@
 - Added coordinated local and hosted build commands for the React, Vue, Web Components, Next.js, and Nuxt starters.
 - Added a Forge deployment workflow with environment, routing, seed import, acceptance, and rollback guidance.
 - Added independent npm lockfiles and documented setup commands for every frontend starter.
+- Added a seed check to `npm run check` that fails when the Craft seed differs from the locked Composer packages or project config.
 
 ### Changed
 

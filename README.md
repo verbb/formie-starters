@@ -50,11 +50,14 @@ The local override is ignored by Git. It expects this repository at `~/verbb/for
 ## Validation
 
 ```bash
+npm run check:seed
 npm run lint
 npm run build
-# or both
+# or all three
 npm run check
 ```
+
+`check:seed` confirms the Craft seed matches the locked Composer packages and project config, so importing it leaves no pending updates.
 
 Formie's Craft response schema and the frontend npm packages are one public contract. Update and deploy them together; mixing an older frontend package with a newer response can make otherwise successful API responses impossible to render.
 

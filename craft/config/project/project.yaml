@@ -20,7 +20,7 @@ plugins:
   formie:
     edition: standard
     enabled: true
-    licenseKey: RQQH7631BOOKHSEA4T2UA2UH
+    licenseKey: $FORMIE_LICENSE_KEY
     schemaVersion: 4.0.118
     settings:
       ajaxTimeout: 10

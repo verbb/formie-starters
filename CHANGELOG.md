@@ -4,6 +4,7 @@
 
 ### Added
 
+- Added `npm run smoke`, a Playwright smoke test that draws, submits and swaps forms in every starter, against the dev servers or the builds Craft serves, and added it to `npm run check`.
 - Added `craft/scripts/install.sh`, which installs the Craft site from project config, creates the three forms and creates every front end's env file, replacing `install-local-seed.sh`, and `npm run install:apps` to install every front end.
 - Added `craft starters/seed`, a console command in a starters site module that creates the three forms through Formie's own services, with `--content` to delete every submission and keep the forms.
 - Added the MIT licence.

@@ -20,7 +20,8 @@
     "lint": "npm run lint:react && npm run lint:next",
     "lint:react": "npm run lint --prefix react",
     "lint:next": "npm run lint --prefix next",
-    "check": "npm run lint && npm run build",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "npm run lint && npm run build && npm run smoke",
     "dev:react": "npm run dev --prefix react",
     "dev:vue": "npm run dev --prefix vue",
     "dev:web": "npm run dev --prefix web",
@@ -28,6 +29,7 @@
     "dev:nuxt": "npm run dev --prefix nuxt"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1"
+    "concurrently": "^9.2.1",
+    "playwright": "1.58.2"
   }
 }

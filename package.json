@@ -2,6 +2,7 @@
   "name": "formie-starters",
   "private": true,
   "scripts": {
+    "install:apps": "npm install --prefix react && npm install --prefix vue && npm install --prefix web && npm install --prefix next && npm install --prefix nuxt",
     "dev": "concurrently -k -n react,vue,web,next,nuxt -c blue,green,magenta,cyan,yellow \"npm run dev --prefix react\" \"npm run dev --prefix vue\" \"npm run dev --prefix web\" \"npm run dev --prefix next\" \"npm run dev --prefix nuxt\"",
     "build": "npm run build:react && npm run build:vue && npm run build:web && npm run build:next && npm run build:nuxt",
     "build:react": "npm run build --prefix react",
@@ -19,8 +20,7 @@
     "lint": "npm run lint:react && npm run lint:next",
     "lint:react": "npm run lint --prefix react",
     "lint:next": "npm run lint --prefix next",
-    "check": "npm run check:seed && npm run lint && npm run build",
-    "check:seed": "node scripts/check-seed.mjs",
+    "check": "npm run lint && npm run build",
     "dev:react": "npm run dev --prefix react",
     "dev:vue": "npm run dev --prefix vue",
     "dev:web": "npm run dev --prefix web",

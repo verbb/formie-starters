@@ -9,4 +9,3 @@
 /web/next
 /web/nuxt
 .DS_Store
-/seeds/*pre-reset*.sql.gz

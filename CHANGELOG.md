@@ -15,8 +15,9 @@
 - Updated browser requests and copyable examples to declare the public cross-origin request profile and current GraphQL contract version.
 - Refreshed the Craft fixture, project config, dependencies, and clean seed for the current Formie 4 beta schema.
 - Updated the local Verbb workspace override and deterministic development ports for the nested repository layout.
-- Updated the Craft starter to Craft 5.12.1 and the released Formie 4.0.8 in place of the retired `beta` branch.
-- Updated all frontend starters to the Formie 4.0.8 npm packages.
+- Updated the Craft starter to Craft 5.12.5 and the released Formie 4.2.1 in place of the retired `beta` branch.
+- Changed the Craft starter to install the Sprig 3.7.3 release instead of Sprig’s `develop` branch.
+- Updated all frontend starters to the Formie 4.2.1 npm packages.
 
 ### Fixed
 

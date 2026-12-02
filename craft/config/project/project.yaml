@@ -1,4 +1,4 @@
-dateModified: 1794571257
+dateModified: 1795686184
 email:
   fromEmail: formie@verbb.io
   fromName: 'Formie Starters'
@@ -21,7 +21,7 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: RQQH7631BOOKHSEA4T2UA2UH
-    schemaVersion: 4.0.104
+    schemaVersion: 4.0.118
     settings:
       ajaxTimeout: 10
       alertEmails: null

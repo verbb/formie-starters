@@ -2,13 +2,13 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "require": {
-    "craftcms/cms": "^5.10.0",
+    "craftcms/cms": "^5.12.5",
     "openspout/openspout": "^4.28.5",
     "putyourlightson/craft-datastar": "^1.0@RC",
-    "putyourlightson/craft-sprig": "dev-develop",
+    "putyourlightson/craft-sprig": "^3.7.3",
     "verbb/auth": "^2.0.48",
     "verbb/base": "^3.0.20",
-    "verbb/formie": "^4.0.8",
+    "verbb/formie": "^4.2.1",
     "verbb/tiptap": "^1.0.3",
     "vlucas/phpdotenv": "^5.4.0"
   },

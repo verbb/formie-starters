@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@verbb/formie-core": "4.0.8",
-    "@verbb/formie-vue": "4.0.8",
+    "@verbb/formie-core": "4.2.1",
+    "@verbb/formie-vue": "4.2.1",
     "prismjs": "^1.30.0",
     "vue": "^3.5.33"
   },

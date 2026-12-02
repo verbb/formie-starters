@@ -8,7 +8,6 @@
 - Added `craft starters/seed`, a console command in a starters site module that creates the three forms through Formie's own services, with `--content` to delete every submission and keep the forms.
 - Added the MIT licence.
 - Added coordinated local and hosted build commands for the React, Vue, Web Components, Next.js, and Nuxt starters.
-- Added a Forge deployment workflow with environment, routing, seed import, acceptance, and rollback guidance.
 - Added independent npm lockfiles and documented setup commands for every frontend starter.
 
 ### Changed
@@ -37,4 +36,5 @@
 ### Removed
 
 - Removed the committed database dump, `craft/seeds/formie-starters.sql.gz`, now that the Craft site is installed from project config and `craft starters/seed`.
+- Removed the Forge deployment guide and the staging env example.
 - Removed the empty `redirects.php` and `twig-sandbox.php` files left in `craft/config` from Craft's project template.

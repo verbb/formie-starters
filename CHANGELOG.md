@@ -37,3 +37,4 @@
 ### Removed
 
 - Removed the committed database dump, `craft/seeds/formie-starters.sql.gz`, now that the Craft site is installed from project config and `craft starters/seed`.
+- Removed the empty `redirects.php` and `twig-sandbox.php` files left in `craft/config` from Craft's project template.

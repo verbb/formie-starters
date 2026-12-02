@@ -110,20 +110,6 @@ export async function requestGraphqlDefinitionEnvelopeResponse(graphqlEndpoint: 
   });
 }
 
-export async function requestGraphqlDefinitionEnvelope(graphqlEndpoint: string, handle: string): Promise<ClientFormBootstrap> {
-  const payload = await requestGraphqlDefinitionEnvelopeResponse(graphqlEndpoint, handle);
-
-  if (payload.errors?.length) {
-    throw new Error(payload.errors[0]?.message || 'GraphQL returned an error.');
-  }
-
-  if (!payload.data?.formieClientForm) {
-    throw new Error('No frontend form definition was returned.');
-  }
-
-  return payload.data.formieClientForm;
-}
-
 export async function requestGraphqlHtmlPayloadResponse(
   graphqlEndpoint: string,
   handle: string,

@@ -1,0 +1,43 @@
+{#
+ # Datastar keeps the chosen form and theme in signals, sends them to the server with each request and
+ # patches the server's HTML back into the page.
+ #}
+{% extends '_starter' %}
+{% set pageTitle = 'Datastar' %}
+{% set starter = { name: 'Datastar', logo: 'datastar', files: ['datastar/index.twig', 'datastar/_patch.twig', 'datastar/_form.twig', '_partials/form.twig', '_partials/options.twig'] } %}
+
+{% set options = include('_partials/options')|json_decode %}
+{% set currentForm = options.forms|first %}
+{% set currentTheme = options.themes|first %}
+
+{% block demo %}
+    <div data-signals="{form: '{{ currentForm.handle }}', theme: '{{ currentTheme.id }}'}">
+        <div class="space-y-4">
+            <div>
+                <p class="starter-group-label" id="datastar-form-label">Form</p>
+                <div class="flex flex-wrap gap-2" role="group" aria-labelledby="datastar-form-label">
+                    {% for item in options.forms %}
+                        <button type="button" class="starter-pill" aria-pressed="{{ item.handle == currentForm.handle ? 'true' : 'false' }}" data-attr:aria-pressed="$form == '{{ item.handle }}' ? 'true' : 'false'" data-on:click="$form = '{{ item.handle }}'; {{ datastar.get('datastar/_patch') }}">{{ item.label }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                <p class="starter-group-label" id="datastar-theme-label">Theme</p>
+                <div class="flex flex-wrap gap-2" role="group" aria-labelledby="datastar-theme-label">
+                    {% for item in options.themes %}
+                        <button type="button" class="starter-pill" aria-pressed="{{ item.id == currentTheme.id ? 'true' : 'false' }}" data-attr:aria-pressed="$theme == '{{ item.id }}' ? 'true' : 'false'" data-on:click="$theme = '{{ item.id }}'; {{ datastar.get('datastar/_patch') }}">{{ item.label }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8">
+            {% include 'datastar/_form' %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block about %}
+    Choose a form or a theme and Datastar sends the new signals to the server, which patches the form back into the page. The form is replaced rather than morphed, so Formie starts it fresh.
+{% endblock %}

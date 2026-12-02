@@ -1,0 +1,151 @@
+{#
+ # Barba.js for every page under /barba. Each form is a page of its own, and Barba fetches the next
+ # page and swaps its container in with a transition. Formie's startup script watches the page, so it
+ # starts the form Barba swaps in and stops the one it swaps out.
+ #
+ # A page sets `formHandle` to the form it shows. The theme comes from the `theme` query parameter,
+ # so a theme is a link like any other and Barba transitions to it.
+ #}
+{% extends '_starter' %}
+{% set pageTitle = 'Barba.js' %}
+{% set starter = { name: 'Barba.js', logo: 'barba', files: ['barba/_layout.twig', 'barba/index.twig', '_partials/form.twig', '_partials/options.twig'] } %}
+
+{% set options = include('_partials/options')|json_decode %}
+{% set currentForm = options.forms|filter(item => item.handle == formHandle)|first ?: options.forms|first %}
+{% set currentTheme = options.themes|filter(item => item.id == craft.app.request.getQueryParam('theme'))|first ?: options.themes|first %}
+
+{# The default theme leaves the query string off, so each form's plain URL is its default page. #}
+{% macro themeUrl(path, theme) %}{{ url(path, theme.id != 'default' ? { theme: theme.id } : {}) }}{% endmacro %}
+
+{% block head %}
+    {{ parent() }}
+    <script src="https://unpkg.com/@barba/core@2.10.3/dist/barba.umd.js" defer></script>
+    <script type="module">
+        // The pickers sit outside Barba's container so they stay put during a transition. After each
+        // one, point them at the page that's now showing.
+        const themeQuery = (id) => id === 'default' ? '' : `?theme=${id}`;
+
+        const markCurrent = (link, current) => {
+            if (current) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        };
+
+        const syncPickers = (container) => {
+            const { formHandle, themeId } = container.dataset;
+
+            for (const link of document.querySelectorAll('[data-barba-form]')) {
+                link.href = link.dataset.path + themeQuery(themeId);
+                markCurrent(link, link.dataset.barbaForm === formHandle);
+            }
+
+            for (const link of document.querySelectorAll('[data-barba-theme]')) {
+                link.href = window.location.pathname + themeQuery(link.dataset.barbaTheme);
+                markCurrent(link, link.dataset.barbaTheme === themeId);
+            }
+        };
+
+        // While the old and new containers fade, both are pinned over each other inside the stage,
+        // and the stage holds the taller one's height so the page below doesn't jump.
+        const lockStage = (stage, minHeight) => {
+            stage.style.position = 'relative';
+            stage.style.overflow = 'clip';
+            stage.style.minHeight = `${Math.max(1, Math.round(minHeight))}px`;
+        };
+
+        const unlockStage = (stage) => {
+            stage.style.position = '';
+            stage.style.overflow = '';
+            stage.style.minHeight = '';
+        };
+
+        const pin = (container) => {
+            container.style.position = 'absolute';
+            container.style.inset = '0';
+            container.style.width = '100%';
+        };
+
+        const unpin = (container) => {
+            container.style.position = '';
+            container.style.inset = '';
+            container.style.width = '';
+        };
+
+        const fade = (container, direction) => {
+            const keyframes = direction === 'in'
+                ? [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }]
+                : [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }];
+
+            return container.animate(keyframes, {
+                duration: 220,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'both',
+            }).finished.catch(() => undefined);
+        };
+
+        window.barba.init({
+            preventRunning: true,
+            transitions: [
+                {
+                    name: 'formie-fade',
+                    async leave({ current }) {
+                        lockStage(current.container.parentElement, current.container.offsetHeight);
+                        pin(current.container);
+                        await fade(current.container, 'out');
+                    },
+                    async enter({ next }) {
+                        const stage = next.container.parentElement;
+
+                        pin(next.container);
+                        next.container.style.opacity = '0';
+                        lockStage(stage, Math.max(stage.offsetHeight, next.container.scrollHeight));
+                        await fade(next.container, 'in');
+                    },
+                    after({ next }) {
+                        next.container.style.opacity = '';
+                        unpin(next.container);
+                        unlockStage(next.container.parentElement);
+                        syncPickers(next.container);
+                    },
+                },
+            ],
+        });
+    </script>
+{% endblock %}
+
+{% block demo %}
+    <div class="space-y-4">
+        <div>
+            <p class="starter-group-label" id="barba-form-label">Form</p>
+            <nav class="flex flex-wrap gap-2" aria-labelledby="barba-form-label">
+                {% for item in options.forms %}
+                    <a href="{{ _self.themeUrl(item.barbaPath, currentTheme) }}" class="starter-pill" data-barba-form="{{ item.handle }}" data-path="{{ url(item.barbaPath) }}" {{- item.handle == currentForm.handle ? ' aria-current="page"' }}>{{ item.label }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+
+        <div>
+            <p class="starter-group-label" id="barba-theme-label">Theme</p>
+            <nav class="flex flex-wrap gap-2" aria-labelledby="barba-theme-label">
+                {% for item in options.themes %}
+                    <a href="{{ _self.themeUrl(currentForm.barbaPath, item) }}" class="starter-pill" data-barba-theme="{{ item.id }}" {{- item.id == currentTheme.id ? ' aria-current="page"' }}>{{ item.label }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+    </div>
+
+    <div data-barba="wrapper" class="mt-8">
+        {# The stage holds the container's place while Barba swaps it. #}
+        <div data-barba-stage>
+            <div data-barba="container" data-barba-namespace="{{ currentForm.handle }}" data-form-handle="{{ currentForm.handle }}" data-theme-id="{{ currentTheme.id }}">
+                {% include '_partials/form' %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block about %}
+    Each form is a page of its own, and Barba.js fades between them without a full reload, keeping the event log as you go. Formie starts the form on each page as Barba swaps it in.
+{% endblock %}

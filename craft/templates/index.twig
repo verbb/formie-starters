@@ -1,101 +1,107 @@
-{% extends '_starters/layout' %}
-{% import '_starters/_macros.twig' as ui %}
+{% extends '_layout' %}
 
-{% set pageTitle = 'Formie Craft Starters' %}
-{% set starters = [
+{% set options = include('_partials/options')|json_decode %}
+
+{# The front-end starters are built into this site's /react/, /vue/, /web/, /next/ and /nuxt/ folders. #}
+{% set frameworks = [
     {
-        href: '/sprig',
-        title: 'Sprig',
-        description: 'Reactive Twig components that swap the current Formie demo without leaving the page.',
-        logo: 'https://pluginicons.craft-cdn.com/sprig.svg',
-        logoClass: 'h-11 w-11',
+        name: 'React',
+        logo: 'react',
+        url: '/react',
+        tag: 'REST and GraphQL',
+        shows: 'A headless React starter covering REST and GraphQL, with forms rendered as HTML or as components.',
     },
     {
-        href: '/datastar',
-        title: 'Datastar',
-        description: 'Signal-driven server patches with the form front and center in a Craft-rendered shell.',
-        logo: 'https://pluginicons.craft-cdn.com/datastarwytvhmmoxncioslyuhcmobcisiamkpwbwukq.svg',
-        logoClass: 'h-11 w-11',
+        name: 'Vue',
+        logo: 'vue',
+        url: '/vue',
+        tag: 'REST and GraphQL',
+        shows: 'The React starter again, in Vite and Vue.',
     },
     {
-        href: '/barba',
-        title: 'Barba.js',
-        description: 'A fully Craft-hosted multi-page demo with browser-managed page transitions and Formie re-init.',
-        logoSymbol: 'barba-b',
-        logoClass: 'h-11 w-11',
+        name: 'Web Components',
+        logo: 'web-components',
+        url: '/web',
+        tag: 'No framework',
+        shows: 'A vanilla starter for <code>&lt;formie-form&gt;</code> and <code>&lt;formie-client-form&gt;</code> without a framework shell.',
     },
     {
-        href: '/react',
-        title: 'React',
-        description: 'A headless React starter covering REST and GraphQL in HTML and component rendering modes.',
-        logoText: 'R',
-        logoClass: 'h-11 w-11',
+        name: 'Next.js',
+        logo: 'nextjs',
+        url: '/next',
+        tag: 'Static export',
+        shows: 'A Next.js App Router starter with static export for the REST and GraphQL demos.',
     },
     {
-        href: '/vue',
-        title: 'Vue',
-        description: 'A Vue starter with the same public transport and rendering stories as the React app.',
-        logoText: 'V',
-        logoClass: 'h-11 w-11',
-    },
-    {
-        href: '/web',
-        title: 'Web Components',
-        description: 'A vanilla starter for formie-form and formie-client-form without a framework shell.',
-        logoText: 'WC',
-        logoClass: 'h-11 w-11',
-    },
-    {
-        href: '/next',
-        title: 'Next.js',
-        description: 'A Next.js App Router starter with static-export support for the REST and GraphQL demos.',
-        logoText: 'N',
-        logoClass: 'h-11 w-11',
-    },
-    {
-        href: '/nuxt',
-        title: 'Nuxt',
-        description: 'A Nuxt starter with generated routes for the same REST, GraphQL, and rendering examples.',
-        logoText: 'Nuxt',
-        logoClass: 'h-11 w-11',
+        name: 'Nuxt',
+        logo: 'nuxt',
+        url: '/nuxt',
+        tag: 'Generated routes',
+        shows: 'A Nuxt starter with generated routes for the same REST, GraphQL and rendering examples.',
     },
 ] %}
 
-{% block page %}
-    <div class="flex min-h-screen flex-col items-center justify-center px-6 py-10">
-        <div class="mb-8 flex justify-center">
-            {{ ui.formieLogo('h-10 w-10') }}
+{# The Craft-rendered starters. Every description here holds markup, which the card prints as it is. #}
+{% set craftStarters = [
+    {
+        name: 'Sprig',
+        logo: 'sprig',
+        url: '/sprig',
+        shows: 'Reactive Twig components that swap the current form without leaving the page.',
+    },
+    {
+        name: 'Datastar',
+        logo: 'datastar',
+        url: '/datastar',
+        shows: 'Signal-driven server patches with the form front and center in a Craft-rendered shell.',
+    },
+    {
+        name: 'Barba.js',
+        logo: 'barba',
+        url: '/barba',
+        shows: 'A multi-page site with browser-managed page transitions, starting Formie again on each page.',
+    },
+] %}
+
+{% macro card(starter) %}
+    <a href="{{ starter.url }}" class="starter-card">
+        <div class="flex items-center gap-3">
+            <span class="starter-logo"><img src="{{ siteUrl }}logos/{{ starter.logo }}.svg" alt="" class="size-6"></span>
+            <h3 class="font-semibold">{{ starter.name }}</h3>
+            {% if starter.tag ?? false %}
+                <span class="starter-tag ml-auto">{{ starter.tag }}</span>
+            {% endif %}
         </div>
+        <p class="mt-3 text-sm text-slate-600 [&_code]:text-[0.8125rem] [&_code]:text-slate-700">{{ starter.shows|raw }}</p>
+    </a>
+{% endmacro %}
 
-        <div class="grid w-full max-w-5xl gap-4 md:grid-cols-3">
-            {% for starter in starters %}
-                <article class="rounded-[30px] border border-slate-200/90 bg-white p-6 shadow-[0_18px_40px_-32px_rgba(15,23,42,0.22)]">
-                    <div class="mb-5 flex items-start justify-between gap-4">
-                        {% if starter.logoSymbol is defined %}
-                            <svg viewBox="0 0 32 32" aria-hidden="true" class="{{ starter.logoClass }}">
-                                <use xlink:href="#{{ starter.logoSymbol }}"></use>
-                            </svg>
-                        {% elseif starter.logoText is defined %}
-                            <div class="{{ starter.logoClass }} starter-platform-mark bg-slate-900">
-                                {{ starter.logoText }}
-                            </div>
-                        {% else %}
-                            <img src="{{ starter.logo }}" alt="{{ starter.title }} logo" class="{{ starter.logoClass }}">
-                        {% endif %}
-                    </div>
+{% block content %}
+    <h1 class="text-3xl font-semibold tracking-tight">Formie starters</h1>
+    <p class="mt-3 max-w-2xl text-lg text-slate-600">Examples of Formie on Craft-rendered pages and in front-end frameworks. Every one shows the same three forms, so you can compare them side by side.</p>
 
-                    <h2 class="text-[1.75rem] font-semibold leading-tight text-slate-900">{{ starter.title }}</h2>
-                    <p class="mt-4 text-[0.95rem] leading-7 text-slate-500">{{ starter.description }}</p>
-
-                    <div class="mt-8">
-                        <a href="{{ starter.href }}" class="starter-link-button">Show demo</a>
-                    </div>
-                </article>
-            {% endfor %}
-        </div>
-
-        <div class="mt-10 text-slate-300">
-            {{ ui.verbbLogo('h-5 w-auto') }}
-        </div>
+    <h2 class="mt-12 text-xl font-semibold">Craft-rendered pages</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {% for starter in craftStarters %}
+            {{ _self.card(starter) }}
+        {% endfor %}
     </div>
+
+    <h2 class="mt-12 text-xl font-semibold">In front-end frameworks</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {% for framework in frameworks %}
+            {{ _self.card(framework) }}
+        {% endfor %}
+    </div>
+
+    <h2 class="mt-12 text-xl font-semibold">The forms</h2>
+    <ul class="mt-4 space-y-3">
+        {% for form in options.forms %}
+            <li>
+                <span class="font-medium">{{ form.label }}</span>
+                <code class="ml-1 text-sm text-slate-500">{{ form.handle }}</code>
+                <p class="text-sm text-slate-600">{{ form.description }}</p>
+            </li>
+        {% endfor %}
+    </ul>
 {% endblock %}

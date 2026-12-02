@@ -1,0 +1,15 @@
+{#
+ # Sprig re-renders a component on the server and swaps it into the page with htmx. Formie's startup
+ # script watches the page, so it starts the form that's swapped in and stops the one swapped out.
+ #}
+{% extends '_starter' %}
+{% set pageTitle = 'Sprig' %}
+{% set starter = { name: 'Sprig', logo: 'sprig', files: ['sprig/index.twig', 'sprig/_component.twig', '_partials/form.twig', '_partials/options.twig'] } %}
+
+{% block demo %}
+    {{ sprig('sprig/_component', { form: 'singlePage', theme: 'default' }) }}
+{% endblock %}
+
+{% block about %}
+    Choose a form or a theme and Sprig renders the component again on the server, swapping in the new form without leaving the page. Formie starts each form as it arrives, with no script of your own.
+{% endblock %}

@@ -1,0 +1,17 @@
+{#
+ # The chosen form in its card, drawn with the chosen theme. Every Craft-rendered starter draws its
+ # form through this partial, so they differ only in how they swap it.
+ #
+ # Expects `currentForm` and `currentTheme` from `_partials/options`, and takes an optional `note`
+ # to show under the heading.
+ #}
+<h1 class="text-3xl font-semibold tracking-tight">{{ currentForm.label }}</h1>
+<p class="mt-2 text-slate-600">{{ currentForm.description }}</p>
+{% if note ?? false %}
+    <p class="mt-1 text-sm text-slate-500">{{ note }}</p>
+{% endif %}
+
+{# `data-starter-theme` scopes the small amount of CSS the No theme and Custom styling choices need. #}
+<div class="starter-form mt-6 rounded-xl border border-slate-200 bg-white p-5" data-starter-theme="{{ currentTheme.id }}">
+    {{ craft.formie.renderForm(currentForm.handle, currentTheme.options) }}
+</div>

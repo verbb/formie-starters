@@ -1,4 +1,5 @@
 import StarterApp from "../../components/StarterApp";
+import { readSources } from "../../lib/sources";
 
 type StarterRoutePageProps = {
   params: Promise<{
@@ -17,10 +18,11 @@ export function generateStaticParams() {
 }
 
 export default async function StarterRoutePage({ params }: StarterRoutePageProps) {
-  const resolvedParams = await params;
+  const [resolvedParams, sources] = await Promise.all([params, readSources()]);
 
   return (
     <StarterApp
+      sources={sources}
       initialPathname={`/${resolvedParams.mode}/${resolvedParams.transport}`}
     />
   );

@@ -1,0 +1,4 @@
+{# The element Datastar replaces, found by its id. The time shows when the server drew it. #}
+<div id="datastar-form">
+    {% include '_partials/form' with { note: 'Patched from the server at ' ~ now|date('H:i:s') } %}
+</div>

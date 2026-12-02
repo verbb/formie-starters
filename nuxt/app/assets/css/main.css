@@ -1,0 +1,249 @@
+/* Tailwind styles this app's own pages. Formie's stylesheets (added after this file in
+   `nuxt.config.ts`) sit in layers above Tailwind's, so its theme isn't undone by Tailwind's reset
+   or utilities, and the rules below that aren't in a layer win over both. */
+@layer theme, base, components, utilities, formie-base, formie-theme-base, formie-theme;
+
+@import 'tailwindcss';
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+}
+
+/* Code in the aside. Prism only tags the tokens, and these colors suit the dark panel, so Prism's
+   own light theme isn't loaded. */
+.demo-code .token.comment,
+.demo-code .token.prolog,
+.demo-code .token.doctype,
+.demo-code .token.cdata {
+  color: #94a3b8;
+}
+
+.demo-code .token.punctuation {
+  color: #cbd5e1;
+}
+
+.demo-code .token.property,
+.demo-code .token.tag,
+.demo-code .token.boolean,
+.demo-code .token.number,
+.demo-code .token.constant,
+.demo-code .token.symbol,
+.demo-code .token.deleted {
+  color: #93c5fd;
+}
+
+.demo-code .token.selector,
+.demo-code .token.attr-name,
+.demo-code .token.string,
+.demo-code .token.char,
+.demo-code .token.builtin,
+.demo-code .token.inserted {
+  color: #6ee7b7;
+}
+
+.demo-code .token.operator,
+.demo-code .token.entity,
+.demo-code .token.url {
+  color: #e2e8f0;
+}
+
+.demo-code .token.atrule,
+.demo-code .token.attr-value,
+.demo-code .token.keyword {
+  color: #c4b5fd;
+}
+
+.demo-code .token.function,
+.demo-code .token.class-name {
+  color: #5eead4;
+}
+
+.demo-code .token.regex,
+.demo-code .token.important,
+.demo-code .token.variable {
+  color: #fdba74;
+}
+
+/* The "No theme" example. Tailwind's reset would otherwise strip the browser's own control styles,
+   which are all an unthemed form has. */
+.demo-preview[data-scenario="html-no-theme"] button,
+.demo-preview[data-scenario="html-no-theme"] input,
+.demo-preview[data-scenario="html-no-theme"] select,
+.demo-preview[data-scenario="html-no-theme"] optgroup,
+.demo-preview[data-scenario="html-no-theme"] textarea,
+.demo-preview[data-scenario="html-no-theme"] ::file-selector-button {
+  all: revert;
+}
+
+.demo-preview[data-scenario="html-no-theme"] button,
+.demo-preview[data-scenario="html-no-theme"] input,
+.demo-preview[data-scenario="html-no-theme"] select,
+.demo-preview[data-scenario="html-no-theme"] textarea {
+  font: revert;
+}
+
+/* The "Custom styling" example, styling the classes its `themeConfig` adds to each field. */
+.demo-preview[data-scenario="html-custom-styling"] .starter-field {
+  border-radius: 1rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.demo-preview[data-scenario="html-custom-styling"] .starter-field[data-formie-field-type="email"] {
+  border: 1px solid #c4b5fd;
+  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+  box-shadow: 0 10px 30px -22px rgba(124, 58, 237, 0.55);
+  padding: 1rem;
+}
+
+.demo-preview[data-scenario="html-custom-styling"] .starter-field[data-formie-field-type="email"] .starter-label {
+  color: #6d28d9;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.demo-preview[data-scenario="html-custom-styling"] .starter-field[data-formie-field-type="email"] .starter-control input,
+.demo-preview[data-scenario="html-custom-styling"] .starter-field[data-formie-field-type="email"] .starter-control textarea,
+.demo-preview[data-scenario="html-custom-styling"] .starter-field[data-formie-field-type="email"] .starter-control select {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.35);
+}
+
+.demo-preview[data-scenario="html-theme-reset-custom"] .fui-field,
+.demo-preview[data-scenario="html-theme-reset-custom"] [data-formie-field] {
+  border-radius: 0.75rem;
+}
+
+/* The client-rendered pages draw the form from Formie's component contract with the starter's own
+   markup in `examples/ClientForm.vue`, so it brings its own field styles. */
+.starter-component-card {
+  margin-bottom: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: rgb(248 250 252 / 0.7);
+  padding: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.starter-component-label {
+  color: #0f172a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.starter-component-help {
+  color: #475569;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.starter-component-control,
+.starter-nuxt-injected-control textarea,
+.starter-nuxt-injected-control select {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+  padding: 0.65rem 0.85rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.starter-component-control:focus,
+.starter-nuxt-injected-control textarea:focus,
+.starter-nuxt-injected-control select:focus {
+  outline: none;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.35);
+}
+
+.starter-component-name-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.starter-component-subfield {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.starter-component-subfield-label {
+  display: inline-block;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+@media (min-width: 768px) {
+  .starter-component-name-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.starter-nuxt-actions {
+  margin-top: 1rem;
+}
+
+/* Gives the element Formie's HTML is mounted in the theme's body text, so wrappers outside
+   `form.formie-form` don't take the page's text styles. */
+@layer formie-theme {
+  .demo-preview {
+    display: block;
+    width: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-weight: 400;
+    color: #334155;
+    background-color: #ffffff;
+  }
+}
+
+/*
+ * The code drawer slides in from the right as its backdrop fades in, and back out when it closes.
+ * `@starting-style` gives the open dialog somewhere to start from, and transitioning `display` and
+ * `overlay` keeps it on screen while it slides out.
+ */
+@layer components {
+  .starter-drawer {
+    transform: translateX(100%);
+    transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), overlay 300ms allow-discrete, display 300ms allow-discrete;
+  }
+
+  .starter-drawer[open] {
+    transform: translateX(0);
+  }
+
+  .starter-drawer::backdrop {
+    background-color: rgb(15 23 42 / 0);
+    transition: background-color 300ms ease, overlay 300ms allow-discrete, display 300ms allow-discrete;
+  }
+
+  .starter-drawer[open]::backdrop {
+    background-color: rgb(15 23 42 / 0.3);
+  }
+
+  @starting-style {
+    .starter-drawer[open] {
+      transform: translateX(100%);
+    }
+
+    .starter-drawer[open]::backdrop {
+      background-color: rgb(15 23 42 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .starter-drawer,
+    .starter-drawer::backdrop {
+      transition: none;
+    }
+  }
+}

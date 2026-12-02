@@ -1,9 +1,9 @@
 import path from 'node:path'
 import { createRequire } from 'node:module'
+import tailwindcss from '@tailwindcss/vite'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
-const isDev = process.env.NODE_ENV === 'development'
-const defaultFormieBaseUrl = 'https://craft.ddev.site'
+const defaultFormieBaseUrl = 'https://formie-starters.ddev.site'
 const appBaseURL = process.env.NUXT_APP_BASE_URL || '/'
 const appBasePath = appBaseURL.endsWith('/') ? appBaseURL : `${appBaseURL}/`
 const require = createRequire(import.meta.url)
@@ -11,7 +11,7 @@ const formieBrowserRoot = path.dirname(require.resolve('@verbb/formie-browser/pa
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   build: {
     transpile: ['@verbb/formie-core'],
   },
@@ -19,21 +19,11 @@ export default defineNuxtConfig({
     baseURL: appBaseURL,
     head: {
       title: 'Formie Nuxt Starter',
+      htmlAttrs: { lang: 'en' },
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: `${appBasePath}favicon.ico` },
-        ...(isDev
-          ? [
-              { rel: 'stylesheet', href: '/_nuxt/assets/css/layers.css?direct' },
-              { rel: 'stylesheet', href: '/_nuxt/assets/css/formie.css?direct' },
-              { rel: 'stylesheet', href: '/_nuxt/assets/css/formie-bridge.css?direct' },
-            ]
-          : []),
+        { rel: 'icon', type: 'image/svg+xml', href: `${appBasePath}favicon.svg` },
       ],
     },
-  },
-  modules: ['@nuxtjs/tailwindcss'],
-  tailwindcss: {
-    cssPath: false,
   },
   nitro: {
     prerender: {
@@ -46,14 +36,14 @@ export default defineNuxtConfig({
       ],
     },
   },
-  css: isDev
-    ? []
-    : [
-        './app/assets/css/layers.css',
-        './app/assets/css/formie.css',
-        './app/assets/css/formie-bridge.css',
-      ],
+  // The starter's own styles first, as they set the order of the CSS layers Formie's stylesheets use.
+  css: [
+    '~/assets/css/main.css',
+    '@verbb/formie-browser/css/formie-base.css',
+    '@verbb/formie-browser/css/formie-theme.css',
+  ],
   vite: {
+    plugins: [tailwindcss()],
     resolve: {
       preserveSymlinks: true,
       alias: [
@@ -76,6 +66,17 @@ export default defineNuxtConfig({
       },
     },
     optimizeDeps: {
+      // The code drawer's Prism grammars load with the route's page, so Vite would otherwise only find
+      // them on the first visit and reload the page to re-optimise.
+      include: [
+        'prismjs',
+        'prismjs/components/prism-markup',
+        'prismjs/components/prism-javascript',
+        'prismjs/components/prism-jsx',
+        'prismjs/components/prism-typescript',
+        'prismjs/components/prism-tsx',
+        'prismjs/components/prism-graphql',
+      ],
       exclude: ['@verbb/formie-core', '@verbb/formie-browser', '@verbb/formie-vue'],
     },
   },

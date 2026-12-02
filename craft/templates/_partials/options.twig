@@ -1,0 +1,80 @@
+{#
+ # The forms and themes every Craft-rendered starter offers, kept in one place so the pickers, the
+ # home page and the Sprig and Datastar requests agree. Twig can't hand a variable back from an
+ # include, so this prints them as JSON, read with `include('_partials/options')|json_decode`.
+ #
+ # Each theme's `options` go straight to `craft.formie.renderForm()`. They match the server-rendered
+ # scenarios in the front-end starters, so the same theme looks the same everywhere.
+ #}
+{{ {
+    forms: [
+        {
+            handle: 'singlePage',
+            label: 'Single-page',
+            description: 'A simple contact-style form for comparing presentation options quickly.',
+            barbaPath: 'barba',
+        },
+        {
+            handle: 'multiPage',
+            label: 'Multi-page',
+            description: 'A guided multi-step form for checking navigation, continuity and progress state.',
+            barbaPath: 'barba/multi-page',
+        },
+        {
+            handle: 'advanced',
+            label: 'Advanced',
+            description: 'A richer form for conditional logic, summaries and heavier interactions.',
+            barbaPath: 'barba/advanced',
+        },
+    ],
+    themes: [
+        {
+            id: 'default',
+            label: 'Default theme',
+            options: {},
+        },
+        {
+            id: 'none',
+            label: 'No theme',
+            options: { theme: 'none' },
+        },
+        {
+            id: 'custom',
+            label: 'Custom styling',
+            options: {
+                themeConfig: {
+                    field: { attributes: { class: ['starter-field', 'starter-field--spaced'], 'data-scenario': 'custom-styling' } },
+                    fieldLabel: { attributes: { class: ['starter-label'] } },
+                    fieldControl: { attributes: { class: ['starter-control'] } },
+                },
+            },
+        },
+        {
+            id: 'reset',
+            label: 'Theme reset and custom',
+            options: {
+                themeConfig: {
+                    field: {
+                        reset: true,
+                        attributes: {
+                            class: ['grid', 'gap-3', 'rounded-2xl', 'border', 'border-indigo-200', 'bg-gradient-to-b', 'from-sky-50', 'to-indigo-50', 'p-4', 'shadow-[inset_0_1px_0_rgba(255,255,255,0.82)]'],
+                            'data-scenario': 'theme-reset-custom',
+                        },
+                    },
+                    fieldLabel: {
+                        reset: true,
+                        attributes: {
+                            class: ['inline-flex', 'justify-self-start', 'rounded-full', 'bg-white/90', 'px-2.5', 'py-1', 'text-[11px]', 'font-semibold', 'uppercase', 'tracking-[0.16em]', 'text-indigo-700'],
+                        },
+                    },
+                    fieldInput: {
+                        reset: true,
+                        attributes: {
+                            class: ['rounded-xl', 'border', 'border-dashed', 'border-indigo-200', 'bg-white/80', 'p-3', 'shadow-sm', 'w-full', 'text-slate-900'],
+                        },
+                    },
+                },
+            },
+        },
+    ],
+}|json_encode|raw }}

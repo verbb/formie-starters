@@ -1,54 +1,26 @@
 # Formie Web Components Starter
 
-Vanilla + Vite review app for `formie-form` (server-rendered mode) and `<formie-client-form>` (client-rendered mode). Same transport stories as the React/Vue starters, without a framework shell.
+Vite with no framework, drawing the three seeded forms with `<formie-form>` and `<formie-client-form>` from `@verbb/formie-web-components`, rendered by Craft or drawn in the browser, over REST or GraphQL. The [README at the root of the repository](../README.md) covers installing the Craft site and every starter.
 
-This starter imports the browser CSS directly and calls `registerFormieWebComponents()` during app startup, so custom elements are registered before the preview routes mount examples.
+## The Examples
 
-## Setup
+The Formie code is in `web/src/examples`. The files import only Formie's packages and each other, so you can copy them into your own app. The rest of the app is the starter's pages, pickers and code drawer, which you don't need.
 
-1. From the `formie-starters-repo` root, install this starter’s dependencies:
+| File | Shows |
+| --- | --- |
+| `html-form.ts` | `<formie-form>` asks Craft over REST or GraphQL for a form's HTML, which Formie's own script then runs |
+| `client-form.ts` | `<formie-client-form>` draws a form in the browser from its REST or GraphQL definition |
+| `themes.ts` | The four themes the server-rendered pages offer, from Formie's own stylesheet to the app's own Tailwind classes |
+| `craft.ts` | Where the Craft site is, from `.env.local` |
 
-```bash
-npm install --prefix web
-```
+## Run It
 
-2. Copy the starter environment file:
-
-```bash
-cp web/.env.example web/.env
-```
-
-3. Set **`VITE_FORMIE_BASE_URL`** in `.env` to your Craft site origin (the example file uses a typical ddev URL). The browser calls Craft **directly** from the Vite dev origin (port **5175** by default), so ensure Craft allows that origin for CORS (and cookies if you rely on session cookies across sites).
-
-4. Optional: **`VITE_FORMIE_GRAPHQL_ENDPOINT`** if GraphQL is not `{base}/api`.
-
-5. Optional form handles:
-
-- `VITE_FORMIE_SINGLE_PAGE_HANDLE`
-- `VITE_FORMIE_MULTI_PAGE_HANDLE`
-- `VITE_FORMIE_ADVANCED_HANDLE`
-
-6. Start the app:
+`craft/scripts/install.sh` creates `web/.env.local` from `.env.example`. Set the Craft site's address there if yours differs, then start the dev server from the repository's root and open http://localhost:5175.
 
 ```bash
-npm run dev:web
+npm run dev --prefix web
 ```
 
-7. Open [http://localhost:5175](http://localhost:5175).
+## Translations
 
-## Locale and translations
-
-This starter is app-owned, so translations are app-owned too.
-
-- plugin-rendered Craft pages get browser translations seeded automatically by Craft
-- this starter should provide any non-English browser strings explicitly through the browser package APIs when it needs them
-- do not assume a Craft-side preload global in these routes
-
-## Recommended review path
-
-1. `html/rest`
-2. `html/graphql`
-3. `component/rest`
-4. `component/graphql`
-
-Each route should reach a successful submission for at least one form example before sign-off.
+Craft-rendered pages get Formie's browser translations from Craft. This page isn't rendered by Craft, so pass translated strings through the Formie packages when it needs validation messages or other text in another language.

@@ -7,7 +7,108 @@
     <title>Formie Web Components Starter</title>
   </head>
   <body>
-    <div id="app"></div>
+    <!-- The starters' shared chrome, which is presentation only and isn't needed to use Formie. The form
+         itself is the <formie-form> or <formie-client-form> element that an example in src/examples
+         mounts into #preview-inner. -->
+    <header class="border-b border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-3 px-6 py-4">
+        <a id="starters-home" href="/" class="flex items-center gap-2.5 text-lg font-semibold">
+          <svg viewBox="0 0 544.2 544.2" class="size-7" aria-hidden="true">
+            <path d="M272.1 0C2.1 0 0 121.8 0 272.1s2.1 272.1 272.1 272.1 272.1-121.8 272.1-272.1S542.1 0 272.1 0z" fill="#ea3b3b"></path>
+            <path d="M382.2 122.6H162.1c-13.8 0-25 11.2-25 25v249c0 13.8 11.2 25 25 25h220.1c13.8 0 25-11.2 25-25v-249c0-13.7-11.3-25-25-25zM272.1 363.3h-73.4c-10.1 0-18.3-8.2-18.3-18.3 0-10.1 8.2-18.3 18.3-18.3h73.4c10.1 0 18.3 8.2 18.3 18.3.1 10.1-8.2 18.3-18.3 18.3zm73.4-73.4H198.7c-10.1 0-18.3-8.2-18.3-18.3 0-10.1 8.2-18.3 18.3-18.3h146.8c10.1 0 18.3 8.2 18.3 18.3 0 10.1-8.2 18.3-18.3 18.3zm0-73.4H198.7c-10.1 0-18.3-8.2-18.3-18.3 0-10.1 8.2-18.3 18.3-18.3h146.8c10.1 0 18.3 8.2 18.3 18.3 0 10.1-8.2 18.3-18.3 18.3z" fill="#fff"></path>
+          </svg>
+          Formie Starters
+        </a>
+        <svg viewBox="0 0 16 16" class="size-4 text-slate-300" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+        <span class="flex items-center gap-2 text-lg font-semibold">
+          <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"><path fill="#2a7ae2" d="M11.731 2.225l-.01.016H5.618L0 11.979l5.618 9.736h12.8l.04.06 2.134-3.735.518-.893h-.008l.008-.014-.626-.75h.895l.006-.01.008.01L24 11.994l-2.607-4.39-.003.005-.011-.02h-.945l.63-.763-2.606-4.57-.006.01-.024-.04H11.73zM9.107 6.824h6.19l-.53.764h-.023l2.398 4.015h.875l-.277.328.357.435h-.956l-2.398 4.015h.027l.523.764H9.074l-2.99-5.168 3.022-5.155z"></path></svg>
+          Web Components
+        </span>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-10">
+      <!-- The four rendering modes. Each is its own route, so these are links rather than tab buttons. -->
+      <nav id="mode-tabs" aria-label="Rendering modes" class="mb-8 flex flex-wrap gap-x-6 border-b border-slate-200"></nav>
+
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div class="min-w-0">
+          <!-- Chip groups for the route's options, such as the form and theme. Hidden when a route has none. -->
+          <div id="pickers" class="mb-8 space-y-4"></div>
+          <h1 id="form-title" class="text-3xl font-semibold tracking-tight"></h1>
+
+          <div class="mt-6 rounded-xl border border-slate-200 bg-white p-5">
+            <div id="mount-error" class="mb-4 hidden rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"></div>
+            <div id="preview-surface" class="demo-preview">
+              <div id="preview-inner"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- What the page shows, the code that draws the form in a drawer, the form's events, and how to
+             run the starter. -->
+        <aside class="text-sm lg:sticky lg:top-6 lg:self-start">
+          <div class="space-y-8">
+            <p id="aside-intro" class="text-slate-600"></p>
+
+            <section>
+              <h2 class="font-semibold">Code</h2>
+              <p class="mt-1 text-slate-500">The files behind this page, as they run, and what Craft sends back.</p>
+              <button type="button" data-code-open class="mt-3 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                <span aria-hidden="true" class="font-mono text-xs text-slate-500">&lt;/&gt;</span>
+                View the code
+              </button>
+            </section>
+
+            <section>
+              <h2 class="font-semibold">Events</h2>
+              <p class="mt-1 text-slate-500">What the form tells the page, through its <code>formie:*</code> events.</p>
+              <div id="event-log-root" aria-live="polite"></div>
+            </section>
+
+            <section>
+              <h2 class="font-semibold">Run it locally</h2>
+              <p class="mt-1 text-slate-500">With the Craft site and packages installed as the README describes:</p>
+              <pre class="mt-3 overflow-x-auto rounded-lg bg-slate-100 p-3 text-xs leading-5 text-slate-700">npm run dev --prefix web</pre>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-6 py-8 text-sm text-slate-500">
+      <span>Drawn with <code>@verbb/formie-web-components</code>.</span>
+      <a href="https://verbb.io" aria-label="Verbb" class="text-slate-300 hover:text-slate-400">
+        <svg viewBox="0 0 148 33" class="h-4 w-auto" aria-hidden="true"><path fill="currentColor" d="M49.508.392c-8.65 0-15.328 6.724-17.34 12.974C28.904 23.498 35.4 32.32 45.194 32.32c6.057 0 11.377-2.498 14.52-5.642 1.332-1.33.486-2.157-.53-2.685-.558-.29-2.22-1.125-2.22-1.125-.9-.46-2.062-.523-3.046.045-1.405.807-2.765 2.148-7.704 2.148-3.972 0-6.907-2.673-7.443-6.308 0 0 16.407-.055 22.168-.055 1.93 0 2.62-1.572 2.62-4.48 0-8.3-6.138-13.825-14.052-13.825zM39.73 13.326c1.7-3.31 5.194-5.676 8.933-5.676 3.737 0 6.564 2.367 7.333 5.676H39.73zM32.706.953c1.236 0 1.86 1.055 1.295 2.265L20.623 29.532c-.68 1.34-2.08 2.228-3.506 2.228h-5.835c-1.236 0-2.23-.777-2.48-1.942L3.558 5.584H1.707c-.594 0-1.08-.358-1.233-.908L.01 2.994c-.27-.97.594-2.04 1.647-2.04h7.98c1.12 0 2.01.726 2.194 1.796l3.596 20.798L25.604 2.574c.472-.97 1.476-1.62 2.502-1.62h4.6zm107.615.03c4.638.333 7.803 4.197 7.133 8.968-.324 2.31-1.51 4.395-3.16 5.99 1.64 1.678 2.505 4.09 2.124 6.805-.71 5.056-5.387 9.09-10.44 9.09l-14.02-.04c-1.012-.003-1.716-.825-1.574-1.838l.026-.19c1.723-2.055 2.922-4.48 3.298-7.17.357-2.523-.07-4.977-1.183-7.053 1.172-1.77 1.94-3.735 2.22-5.74.3-2.137.03-4.156-.686-5.93l.14-1.01c.15-1.072 1.145-1.94 2.217-1.938l13.903.057zm-1.477 21.303c.256-1.82-.735-3.29-2.212-3.307l.003-.006h-7.025l-.932 6.627 7.025-.005c1.484-.015 2.887-1.487 3.143-3.31zm1.746-12.11c.262-1.884-.74-3.414-2.24-3.414h-7.026l-.96 6.827h7.024c1.502 0 2.936-1.53 3.2-3.414zM113.194.956c4.638.334 7.803 4.198 7.133 8.967-.324 2.31-1.51 4.395-3.16 5.992 1.64 1.676 2.504 4.09 2.124 6.803-.71 5.057-5.387 9.09-10.44 9.09l-14.02-.04c-1.012-.003-1.716-.825-1.574-1.838l3.818-27.093C97.226 1.767 98.214.9 99.284.9h.008l13.903.057zm-1.477 21.304c.256-1.82-.735-3.292-2.212-3.307l.002-.006h-7.025l-.932 6.627 7.026-.006c1.483-.015 2.886-1.486 3.142-3.308zm1.746-12.11c.263-1.885-.738-3.415-2.24-3.415H104.2l-.96 6.828h7.023c1.502 0 2.936-1.53 3.2-3.413zm-21.2-1.44c0 4.94-4.24 9.76-9.49 9.76l7 10.615c1.154 1.872.094 2.66-1.446 2.66l-4.3.01c-1.303 0-2.643-1.024-3.388-2.357l-5.424-10.504h-1.15L72.59 29.398c-.183 1.3-1.385 2.358-2.688 2.358h-3.266c-1.3 0-2.208-1.057-2.024-2.358L68.28 3.305c.18-1.3 1.385-2.358 2.686-2.358h13.66l-.005.017c4.87.087 7.645 3.852 7.645 7.745zm-8.226 1.368c.265-1.887-.737-3.415-2.24-3.415h-6.012l-.96 6.828h6.013c1.5 0 2.933-1.528 3.198-3.412z"></path></svg>
+      </a>
+    </footer>
+
+    <!-- The code drawer, a native <dialog>, which gives the focus trap, Escape to close and the backdrop.
+         src/main.ts fills in the current page's files and Craft's response. -->
+    <dialog id="code-drawer" aria-labelledby="code-drawer-title" class="fixed inset-y-0 right-0 left-auto m-0 h-full max-h-none w-full max-w-[min(64rem,92vw)] border-l border-slate-200 bg-white p-0 text-slate-900 shadow-2xl starter-drawer max-md:max-w-none">
+      <div class="flex h-full flex-col">
+        <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3">
+          <h2 id="code-drawer-title" class="font-semibold">Code</h2>
+          <button type="button" data-code-close autofocus class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100">Close</button>
+        </div>
+
+        <div class="grid min-h-0 flex-1 md:grid-cols-[14rem_minmax(0,1fr)]">
+          <nav id="code-drawer-files" aria-label="Files" class="flex gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50 p-3 md:flex-col md:border-r md:border-b-0"></nav>
+
+          <div class="flex min-h-0 min-w-0 flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-2 text-xs text-slate-500">
+              <span id="code-drawer-label" class="font-mono"></span>
+              <span class="flex gap-4">
+                <a id="code-drawer-github" target="_blank" rel="noreferrer" class="text-indigo-700 hover:underline">View on GitHub</a>
+                <button type="button" data-code-copy class="hover:text-slate-900">Copy</button>
+              </span>
+            </div>
+            <div id="code-drawer-body" class="flex min-h-0 flex-1 flex-col"></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

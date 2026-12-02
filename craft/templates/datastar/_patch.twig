@@ -1,0 +1,12 @@
+{#
+ # Answers the pickers' requests with the form the signals ask for. `replace` swaps the element
+ # outright, because morphing one Formie form into another would leave the old form's script
+ # attached to the new markup.
+ #}
+{% set options = include('_partials/options')|json_decode %}
+{% set currentForm = options.forms|filter(item => item.handle == (signals.form ?? null))|first ?: options.forms|first %}
+{% set currentTheme = options.themes|filter(item => item.id == (signals.theme ?? null))|first ?: options.themes|first %}
+
+{% patchelements with { mode: 'replace' } %}
+    {% include 'datastar/_form' %}
+{% endpatchelements %}

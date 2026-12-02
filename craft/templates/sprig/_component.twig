@@ -1,0 +1,31 @@
+{#
+ # Sprig sends only the values of the button that was pressed, so every button carries both the form
+ # and the theme, keeping whichever one it doesn't change.
+ #}
+{% set options = include('_partials/options')|json_decode %}
+{% set currentForm = options.forms|filter(item => item.handle == form)|first ?: options.forms|first %}
+{% set currentTheme = options.themes|filter(item => item.id == theme)|first ?: options.themes|first %}
+
+<div class="space-y-4">
+    <div>
+        <p class="starter-group-label" id="sprig-form-label">Form</p>
+        <div class="flex flex-wrap gap-2" role="group" aria-labelledby="sprig-form-label">
+            {% for item in options.forms %}
+                <button type="button" class="starter-pill" aria-pressed="{{ item.handle == currentForm.handle ? 'true' : 'false' }}" sprig s-val:form="{{ item.handle }}" s-val:theme="{{ currentTheme.id }}">{{ item.label }}</button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div>
+        <p class="starter-group-label" id="sprig-theme-label">Theme</p>
+        <div class="flex flex-wrap gap-2" role="group" aria-labelledby="sprig-theme-label">
+            {% for item in options.themes %}
+                <button type="button" class="starter-pill" aria-pressed="{{ item.id == currentTheme.id ? 'true' : 'false' }}" sprig s-val:form="{{ currentForm.handle }}" s-val:theme="{{ item.id }}">{{ item.label }}</button>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="mt-8">
+    {% include '_partials/form' %}
+</div>

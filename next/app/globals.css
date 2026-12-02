@@ -1,50 +1,26 @@
+/* Tailwind styles this app's own pages. Formie's stylesheets sit in layers after Tailwind's, so the
+   rendered form keeps its theme over Tailwind's preflight and utilities. */
 @layer theme, base, components, utilities, formie-base, formie-theme-base, formie-theme;
 
 @import "tailwindcss";
-@import "prismjs/themes/prism.css";
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #eef0f4;
-  color: #0f172a;
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
 }
 
-.demo-code {
-  background: transparent;
-}
-
-.demo-code code[class*="language-"],
-.demo-code pre[class*="language-"] {
-  background: transparent;
-  text-shadow: none;
-  margin: 0;
-  padding: 0;
-  font-family: ui-monospace, SFMono-Regular, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-}
-
-/* Prism's unlayered `pre[class*="language-"]` overrides Tailwind utilities. Only `<code>`
-   should carry `language-*`; if `<pre>` has it, re-assert the code-panel layout. */
-pre.demo-code[class*="language-"] {
-  margin: 0;
-  padding: 1.5rem;
-  background: transparent;
-  text-shadow: none;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  color: #334155;
-  overflow: auto;
-  font-family: ui-monospace, SFMono-Regular, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-}
-
+/* Prism token colours for the code drawer's dark panel. Only the tokens are styled here, and the
+   panel itself takes its colours from Tailwind utilities. */
 .demo-code .token.comment,
 .demo-code .token.prolog,
 .demo-code .token.doctype,
 .demo-code .token.cdata {
   color: #94a3b8;
+}
+
+.demo-code .token.punctuation {
+  color: #cbd5e1;
 }
 
 .demo-code .token.property,
@@ -54,7 +30,7 @@ pre.demo-code[class*="language-"] {
 .demo-code .token.constant,
 .demo-code .token.symbol,
 .demo-code .token.deleted {
-  color: #2563eb;
+  color: #93c5fd;
 }
 
 .demo-code .token.selector,
@@ -63,32 +39,30 @@ pre.demo-code[class*="language-"] {
 .demo-code .token.char,
 .demo-code .token.builtin,
 .demo-code .token.inserted {
-  color: #059669;
+  color: #6ee7b7;
 }
 
 .demo-code .token.operator,
 .demo-code .token.entity,
-.demo-code .token.url,
-.demo-code .language-css .token.string,
-.demo-code .style .token.string {
-  color: #475569;
+.demo-code .token.url {
+  color: #e2e8f0;
 }
 
 .demo-code .token.atrule,
 .demo-code .token.attr-value,
 .demo-code .token.keyword {
-  color: #7c3aed;
+  color: #c4b5fd;
 }
 
 .demo-code .token.function,
 .demo-code .token.class-name {
-  color: #0f766e;
+  color: #5eead4;
 }
 
 .demo-code .token.regex,
 .demo-code .token.important,
 .demo-code .token.variable {
-  color: #ea580c;
+  color: #fdba74;
 }
 
 .demo-preview[data-scenario="html-no-theme"] button,
@@ -391,7 +365,7 @@ pre.demo-code[class*="language-"] {
 }
 
 /* Match Formie theme body tokens on the HTML mount shell so wrapper nodes outside
-   `form.formie-form` do not inherit the preview card’s `text-slate-900` scale/color. */
+   `form.formie-form` do not inherit the page's `text-slate-900` scale/color. */
 @layer formie-theme {
   .demo-preview {
     display: block;
@@ -402,5 +376,47 @@ pre.demo-code[class*="language-"] {
     font-weight: 400;
     color: #334155;
     background-color: #ffffff;
+  }
+}
+
+/*
+ * The code drawer slides in from the right as its backdrop fades in, and back out when it closes.
+ * `@starting-style` gives the open dialog somewhere to start from, and transitioning `display` and
+ * `overlay` keeps it on screen while it slides out.
+ */
+@layer components {
+  .starter-drawer {
+    transform: translateX(100%);
+    transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), overlay 300ms allow-discrete, display 300ms allow-discrete;
+  }
+
+  .starter-drawer[open] {
+    transform: translateX(0);
+  }
+
+  .starter-drawer::backdrop {
+    background-color: rgb(15 23 42 / 0);
+    transition: background-color 300ms ease, overlay 300ms allow-discrete, display 300ms allow-discrete;
+  }
+
+  .starter-drawer[open]::backdrop {
+    background-color: rgb(15 23 42 / 0.3);
+  }
+
+  @starting-style {
+    .starter-drawer[open] {
+      transform: translateX(100%);
+    }
+
+    .starter-drawer[open]::backdrop {
+      background-color: rgb(15 23 42 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .starter-drawer,
+    .starter-drawer::backdrop {
+      transition: none;
+    }
   }
 }

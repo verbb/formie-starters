@@ -24,6 +24,7 @@
 - Changed the Craft starter to read Formie’s licence key from `FORMIE_LICENSE_KEY` instead of storing it in project config.
 - Updated all frontend starters to the Formie 4.2.1 npm packages.
 - Changed `craft/scripts/install.sh` to create `.env.local` for the React, Vue and Web Components starters, as for Next.js, so only Nuxt reads `.env`.
+- Replaced the plugin template's `.gitignore` with rules for the starters, and stopped tracking Craft's storage, control panel resources and licence key.
 
 ### Fixed
 

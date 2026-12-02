@@ -12,6 +12,7 @@
 ### Changed
 
 - Renamed the local DDEV project to `formie-starters`, so the Craft site is now at `https://formie-starters.ddev.site`.
+- Aligned the React, Vue and Web Components dev and preview ports with the origins the Craft site allows.
 - Updated all frontend starters to Formie 1.0.14 and the current client-form bootstrap, transport, event, and web-component APIs.
 - Updated browser requests and copyable examples to declare the public cross-origin request profile and current GraphQL contract version.
 - Refreshed the Craft fixture, project config, dependencies, and clean seed for the current Formie 4 beta schema.

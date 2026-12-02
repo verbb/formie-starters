@@ -25,11 +25,11 @@ export default defineConfig({
     exclude: ['@verbb/formie-core', '@verbb/formie-browser', '@verbb/formie-web-components'],
   },
   server: {
-    port: 5176,
+    port: 5175,
     strictPort: true,
   },
   preview: {
-    port: 4276,
+    port: 4175,
     strictPort: true,
   },
 });

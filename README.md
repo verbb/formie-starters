@@ -20,7 +20,7 @@ The control panel's admin account is `admin`, with the password `password`.
 ## Requirements
 
 - [DDEV](https://ddev.com) for the Craft site.
-- Node.js 22 or later for the front ends.
+- Node.js 22 or later for the front ends. The Nuxt starter requires Node.js 22.22.3 or later on the 22.x line, 24.15.0 or later on the 24.x line, or Node.js 26 or later.
 
 ## Install
 

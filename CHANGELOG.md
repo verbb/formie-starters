@@ -14,6 +14,8 @@
 
 ### Changed
 
+- Updated the Next.js starter to 16.4.5 and the Nuxt starter to 4.7.1. The Nuxt starter now requires Node.js 22.22.3+, 24.15.0+ on the 24.x line, or 26+. ([#17](https://github.com/verbb/formie-starters/pull/17), [#27](https://github.com/verbb/formie-starters/pull/27))
+
 - Redesigned every starter around one shared layout, with a header linking back to the starters home page, the four rendering modes as tabs, form and theme pickers, and an aside saying what the page shows, with its code, the form's events and how to run the starter.
 - Moved each starter's code into a drawer. The Craft-rendered starters show the templates behind the page, and the front ends show their example files and Craft's live response for the form, with links to the source on GitHub.
 - Split each front end's Formie code into small example files in an `examples` folder, apart from the starter's pages and chrome. The code drawer reads them from the running source, so what it shows is what runs, and each front end's README lists them.
